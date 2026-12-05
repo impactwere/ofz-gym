@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pago seguro · OFZ Gym</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="../assets/marca/icono-48.png" type="image/png">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;src:url(../assets/fuentes/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;src:url(../assets/fuentes/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;src:url(../assets/fuentes/barlow-condensed-800-italic.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#f4f2ee;font:400 16.5px/1.5 Barlow,system-ui,sans-serif;color:#141416}
+.caja{width:min(440px,100%);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -30px rgb(0 0 0 / .35);animation:e .5s cubic-bezier(.22,1,.36,1)}
+@keyframes e{from{opacity:0;transform:translateY(14px)}}
+.cab{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:#0c0c0d;color:#fff}
+.cab img{height:34px;width:auto}
+.cab span{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#cfcfd4}
+.cab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
+.cuerpo{padding:26px 24px 24px}
+.concepto{margin:0;color:#5b5d64;font-size:15px}
+.importe{margin:4px 0 2px;font:800 italic 64px/1 "Barlow Condensed",sans-serif}
+.ref{margin:0 0 22px;font-size:14px;color:#5b5d64}
+.ref b{color:#141416}
+label{display:block;margin:0 0 14px;font-weight:600;font-size:14.5px}
+input{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;border:1.5px solid #dcd8d0;border-radius:10px;font:inherit;font-size:16.5px;letter-spacing:.02em}
+input:focus-visible{outline:none;border-color:#ff5a1f;box-shadow:0 0 0 3px rgb(255 90 31 / .2)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;min-height:54px;margin-top:6px;border:0;border-radius:999px;background:#ff5a1f;color:#0c0c0d;font:600 17px/1 Barlow,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+button:hover{background:#ff7a45;transform:translateY(-1px)}button:active{transform:scale(.98)}
+button:disabled{opacity:.6;cursor:default;transform:none}
+.nota{margin:16px 0 0;font-size:13px;color:#7a7c83;text-align:center}
+.estado{text-align:center;padding:10px 0 4px}
+.estado .ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#e7f8ec}
+.estado.mal .ico{background:#fdeceb}
+.estado h1{margin:0 0 6px;font:800 italic 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.estado p{margin:0 0 18px;color:#5b5d64}
+a.volver{display:inline-flex;align-items:center;min-height:44px;color:#b93c0c;font-weight:600}
+</style>
+</head>
+<body>
+<main class="caja">
+  <div class="cab"><img src="../assets/marca/logo-blanco.png" alt="OFZ Gym" width="216" height="95"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago seguro</span></div>
+  <div class="cuerpo" id="cuerpo"><p class="concepto">Cargando el pago…</p></div>
+</main>
+<script src="../js/bot.js"></script>
+<script>
+/* Pasarela de DEMOSTRACIÓN: no se cobra nada ni se envían datos de tarjeta a ningún sitio.
+   En el gimnasio de verdad este enlace lleva a la pasarela del banco (Redsys, Stripe…) y el bot recibe la confirmación. */
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const euros = (n) => `${Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+  const id = (location.hash.match(/pago\/([a-z0-9]+)/) || [])[1];
+  const fin = (ok, tit, txt) => { $('cuerpo').innerHTML = `<div class="estado${ok ? '' : ' mal'}"><div class="ico" aria-hidden="true">${ok ? '✅' : '⚠️'}</div><h1>${esc(tit)}</h1><p>${esc(txt)}</p><a class="volver" href="../">← Volver a la web de OFZ Gym</a></div>`; };
+  if (!id) return fin(false, 'Enlace no válido', 'Este enlace de pago no está completo. Pídele uno nuevo al asistente de WhatsApp.');
+  await window.BOT.listo;
+  const p = await (await fetch(`../api/pago/${id}`)).json();
+  if (!p || p.error) return fin(false, 'Pago no encontrado', 'Puede que el enlace haya caducado. Escribe al asistente y te manda otro.');
+  if (p.estado === 'pagado' || p.estado === 'rectificado') return fin(true, 'Ya está pagado', `El pago ${p.ref} ya figura como pagado. No tienes que hacer nada más.`);
+  if (p.estado !== 'pendiente') return fin(false, 'Este enlace ya no vale', p.motivo || 'El pago se anuló. Escribe al asistente si necesitas otro.');
+  $('cuerpo').innerHTML = `<p class="concepto">${esc(p.concepto)}</p><p class="importe">${euros(p.importe)}</p><p class="ref">Referencia <b>${esc(p.ref)}</b></p>
+    <form id="f" novalidate>
+      <label>Número de tarjeta<input inputmode="numeric" autocomplete="off" value="4242 4242 4242 4242" aria-describedby="nota"></label>
+      <div class="fila"><label>Caducidad<input autocomplete="off" value="12/29"></label><label>CVC<input inputmode="numeric" autocomplete="off" value="123"></label></div>
+      <button>Pagar ${euros(p.importe)}</button>
+    </form>
+    <p class="nota" id="nota">Demostración: es una tarjeta de prueba y no se cobra nada.</p>`;
+  $('f').onsubmit = async (e) => {
+    e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Procesando…';
+    await new Promise((r) => setTimeout(r, 900));
+    const r = await (await fetch(`../api/pago/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ metodo: 'Tarjeta (enlace)', quien: 'Pasarela' }) })).json();
+    if (r.error) return fin(false, 'No se ha podido completar', r.error);
+    fin(true, 'Pago completado', `Gracias. Te hemos confirmado el pago ${p.ref} por WhatsApp.`);
+  };
+})();
+</script>
+</body>
+</html>

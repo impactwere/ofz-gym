@@ -1,0 +1,14 @@
+{
+  "name": "ofz-gym",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web de OFZ Gym (propuesta de ImpactWere) con el asistente de WhatsApp y el panel del bot funcionando en el navegador",
+  "scripts": {
+    "construir": "node fuente/construir.mjs",
+    "ver": "npx --yes http-server -p 8080 -c-1 ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

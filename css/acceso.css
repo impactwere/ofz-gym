@@ -1,0 +1,25 @@
+/* Añadidos de la web al panel del bot: botón de volver y pantalla de acceso */
+.barra .volver{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;text-decoration:none;font-size:18px;border:1px solid #ffffff55;flex:none;transition:background .2s}
+.barra .volver:hover{background:#ffffff22}
+.acceso{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0c0c0d;transition:opacity .35s}
+.acceso.fuera{opacity:0}
+.acceso-caja{width:min(440px,100%);background:#fff;border-radius:18px;padding:32px;box-shadow:0 30px 80px #0005;animation:accEntra .5s cubic-bezier(.22,1,.36,1)}
+@keyframes accEntra{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.acceso-caja{animation:none}.acceso{transition:none}}
+.acceso-marca{display:flex;align-items:center;gap:10px}
+.acceso-marca img{height:46px;width:auto}
+.acceso h1{margin:18px 0 6px;font:700 26px/1.15 Fira,system-ui,sans-serif}
+.acceso p{margin:0 0 18px;color:#5b6570}
+.acceso fieldset{border:0;padding:0;margin:0 0 20px}
+.acceso legend{font-weight:600;margin-bottom:8px}
+.acceso-quien{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acceso-quien label{position:relative}
+.acceso-quien input{position:absolute;opacity:0}
+.acceso-quien span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid #dde3e8;border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.acceso-quien input:checked+span{border-color:var(--p-marca,#ff5a1f);background:color-mix(in srgb,var(--p-marca,#ff5a1f) 8%,#fff);font-weight:600}
+.acceso-quien input:focus-visible+span{outline:3px solid var(--p-marca,#ff5a1f);outline-offset:2px}
+.acceso button{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--p-marca,#ff5a1f);color:#0c0c0d;font-weight:600;font-size:16px;transition:transform .12s,filter .15s}
+.acceso button:hover{filter:brightness(1.08)}.acceso button:active{transform:scale(.98)}
+.acceso .acceso-nota{font-size:12.5px;margin:14px 0 10px}
+.acceso-volver{display:inline-flex;align-items:center;min-height:44px;color:#b93c0c;font-weight:500}
+.acceso,.acceso *{font-family:"Fira Sans",system-ui,sans-serif}.acceso-caja{color:#141416;color-scheme:light}
