@@ -25,3 +25,9 @@ aparece en el panel, y lo que recepción escribe desde el panel llega al chat.
 - Si cambian los datos de ejemplo del bot, subir `VERSION` en `fuente/entrada.js` para que se regeneren.
 
 Fotos del centro, logo y capturas de la app: de ofzgym.es. Los socios y pagos del panel son inventados.
+
+## Diseño por pantallas (v2)
+- Cada apartado es una pantalla propia (`#/clases`, `#/horario`…): `js/sitio.js` hace de enrutador con View Transitions,
+  paginador abajo y flechas ← → del teclado. El chat vive en `js/chat.js` y `css/chat.css`.
+- Piezas 3D hechas en Blender (`assets/3d/`): mancuerna giratoria de 36 fotogramas (se arrastra), pesa rusa, discos y chincheta.
+  Se regeneran con `fuente/blender/ofz3d.py` (Blender en línea de órdenes) y `fuente/blender/convertir.py` (PNG → WebP).
