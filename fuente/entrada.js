@@ -1,5 +1,5 @@
 // El bot de OFZ Gym funcionando dentro del navegador (sin servidor), para GitHub Pages.
-// Es el MISMO código que el bot de verdad (Proyectos/OFZ Gym/Bot/src): aquí solo se cambian el disco
+// Es el MISMO código que el bot de verdad (Proyectos/OFZ_Gym/BOT_ofz-gym-bot/src): aquí solo se cambian el disco
 // (localStorage) y el servidor (las llamadas /api/... del panel se atienden en esta misma página).
 // La web y el panel comparten los datos: una clase reservada en el chat de la web aparece en el panel.
 import * as app from 'bot/app.js';

@@ -1,9 +1,9 @@
 // Construye lo que publica GitHub Pages a partir del bot de OFZ Gym:
-//   js/bot.js         el motor del bot (mismo código que Proyectos/OFZ Gym/Bot/src) para el navegador
+//   js/bot.js         el motor del bot (mismo código que Proyectos/OFZ_Gym/BOT_ofz-gym-bot/src) para el navegador
 //   js/datos-gym.js   horario, tarifas y preguntas de negocio.json para la web (la web y el bot dicen lo mismo)
 //   panel/index.html  el panel del bot (Bot/public/index.html) con acceso, vuelta a la web y el motor dentro
 //   assets/fuentes/   la letra del panel
-// Uso:  npm run construir        (BOT_DIR=<carpeta del bot> si no está en ../../Bot)
+// Uso:  npm run construir        (BOT_DIR=<carpeta del bot> si no está en ../BOT_ofz-gym-bot)
 import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..');
-const BOT = path.resolve(process.env.BOT_DIR || path.join(RAIZ, '..', '..', 'Bot'));
+const BOT = path.resolve(process.env.BOT_DIR || path.join(RAIZ, '..', 'BOT_ofz-gym-bot'));
 if (!fs.existsSync(path.join(BOT, 'src', 'app.js'))) { console.error(`No encuentro el bot en ${BOT} (pon BOT_DIR=...)`); process.exit(1); }
 
 const ADAPT = path.join(AQUI, 'adaptadores');
