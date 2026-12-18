@@ -456,3 +456,7 @@ html[data-dir="atras"]::view-transition-old(root){animation-name:vt-sale-atras}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+
+/* Menos movimiento a la vez (context/06_Diseño_y_contenido/ANTI-RUIDO.md): en la portada solo flota la mancuerna
+   (con su sombra) y late el punto de «abierto». Quietos: chapas, marca de agua, foto de fondo, aro y halo. */
+.c1,.c2,.c3,.marca-agua,.fondo-foto img,.aro,.escena::before{animation:none}
