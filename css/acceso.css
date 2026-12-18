@@ -23,3 +23,6 @@
 .acceso .acceso-nota{font-size:12.5px;margin:14px 0 10px}
 .acceso-volver{display:inline-flex;align-items:center;min-height:44px;color:#b93c0c;font-weight:500}
 .acceso,.acceso *{font-family:"Fira Sans",system-ui,sans-serif}.acceso-caja{color:#141416;color-scheme:light}
+
+/* pie legal del panel (fuente/seguridad.mjs) */
+.pie-legal{text-align:center;font-size:13px;color:#aaa7a1;margin:24px 16px 32px}.pie-legal a{color:inherit}

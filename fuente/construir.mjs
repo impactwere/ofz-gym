@@ -8,6 +8,7 @@ import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { blindarPanel } from './seguridad.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..');
@@ -88,6 +89,8 @@ cambia('<span class="chip">Datos de demostración</span>', '<span class="chip" t
 // el motor del bot va antes que el código del panel: sus fetch('/api/...') los atiende él
 cambia('</main>\n\n<script>', '</main>\n\n<script src="../js/bot.js"></script>\n<script src="../js/acceso.js"></script>\n<script>', 'el código del panel');
 fs.mkdirSync(path.join(RAIZ, 'panel'), { recursive: true });
+// CSP con huellas, referer, descripción y pie legal (fuente/seguridad.mjs)
+h = blindarPanel(h);
 fs.writeFileSync(path.join(RAIZ, 'panel', 'index.html'), `<!-- generado por fuente/construir.mjs a partir de Bot/public/index.html: no editar aquí -->\n${h}`);
 
 fs.mkdirSync(path.join(RAIZ, 'assets', 'fuentes'), { recursive: true });

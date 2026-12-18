@@ -1,0 +1,5 @@
+{
+  "legal_compartida": ["pago/", "panel/"],
+  "tienda": false,
+  "_nota": "No vende online: pago/ es una pasarela de prueba de cuotas de socios que ya lo son (no cobra). Si un día se venden altas o bonos por la web, quitar tienda:false y añadir condiciones, desistimiento y garantía."
+}

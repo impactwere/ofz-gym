@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pago seguro · OFZ Gym</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Pasarela de pago de demostración de la propuesta de web de OFZ Gym: no cobra nada.">
 <meta name="theme-color" content="#0c0c0d">
 <link rel="icon" href="../assets/marca/icono-48.png" type="image/png">
 <style>
@@ -38,44 +41,16 @@ button:disabled{opacity:.6;cursor:default;transform:none}
 .estado h1{margin:0 0 6px;font:800 italic 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .estado p{margin:0 0 18px;color:#5b5d64}
 a.volver{display:inline-flex;align-items:center;min-height:44px;color:#b93c0c;font-weight:600}
+.demo-aviso{margin:0;padding:8px 16px;text-align:center;font-size:13px;background:#ff5a1f;color:#0c0c0d}.demo-aviso a{color:inherit}
 </style>
 </head>
 <body>
+<p class="demo-aviso">Demostración de ImpactWere: no es la pasarela real de OFZ Gym y no cobra nada. <a href="../privacidad.html">Aviso legal y privacidad</a></p>
 <main class="caja">
   <div class="cab"><img src="../assets/marca/logo-blanco.png" alt="OFZ Gym" width="216" height="95"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago seguro</span></div>
   <div class="cuerpo" id="cuerpo"><p class="concepto">Cargando el pago…</p></div>
 </main>
 <script src="../js/bot.js"></script>
-<script>
-/* Pasarela de DEMOSTRACIÓN: no se cobra nada ni se envían datos de tarjeta a ningún sitio.
-   En el gimnasio de verdad este enlace lleva a la pasarela del banco (Redsys, Stripe…) y el bot recibe la confirmación. */
-(async () => {
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const euros = (n) => `${Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
-  const id = (location.hash.match(/pago\/([a-z0-9]+)/) || [])[1];
-  const fin = (ok, tit, txt) => { $('cuerpo').innerHTML = `<div class="estado${ok ? '' : ' mal'}"><div class="ico" aria-hidden="true">${ok ? '✅' : '⚠️'}</div><h1>${esc(tit)}</h1><p>${esc(txt)}</p><a class="volver" href="../">← Volver a la web de OFZ Gym</a></div>`; };
-  if (!id) return fin(false, 'Enlace no válido', 'Este enlace de pago no está completo. Pídele uno nuevo al asistente de WhatsApp.');
-  await window.BOT.listo;
-  const p = await (await fetch(`../api/pago/${id}`)).json();
-  if (!p || p.error) return fin(false, 'Pago no encontrado', 'Puede que el enlace haya caducado. Escribe al asistente y te manda otro.');
-  if (p.estado === 'pagado' || p.estado === 'rectificado') return fin(true, 'Ya está pagado', `El pago ${p.ref} ya figura como pagado. No tienes que hacer nada más.`);
-  if (p.estado !== 'pendiente') return fin(false, 'Este enlace ya no vale', p.motivo || 'El pago se anuló. Escribe al asistente si necesitas otro.');
-  $('cuerpo').innerHTML = `<p class="concepto">${esc(p.concepto)}</p><p class="importe">${euros(p.importe)}</p><p class="ref">Referencia <b>${esc(p.ref)}</b></p>
-    <form id="f" novalidate>
-      <label>Número de tarjeta<input inputmode="numeric" autocomplete="off" value="4242 4242 4242 4242" aria-describedby="nota"></label>
-      <div class="fila"><label>Caducidad<input autocomplete="off" value="12/29"></label><label>CVC<input inputmode="numeric" autocomplete="off" value="123"></label></div>
-      <button>Pagar ${euros(p.importe)}</button>
-    </form>
-    <p class="nota" id="nota">Demostración: es una tarjeta de prueba y no se cobra nada.</p>`;
-  $('f').onsubmit = async (e) => {
-    e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Procesando…';
-    await new Promise((r) => setTimeout(r, 900));
-    const r = await (await fetch(`../api/pago/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ metodo: 'Tarjeta (enlace)', quien: 'Pasarela' }) })).json();
-    if (r.error) return fin(false, 'No se ha podido completar', r.error);
-    fin(true, 'Pago completado', `Gracias. Te hemos confirmado el pago ${p.ref} por WhatsApp.`);
-  };
-})();
-</script>
+<script src="../js/pago.js"></script>
 </body>
 </html>
