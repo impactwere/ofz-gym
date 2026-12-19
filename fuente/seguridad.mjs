@@ -9,8 +9,26 @@ import { pathToFileURL } from 'node:url';
 
 const huella = (s) => `'sha256-${crypto.createHash('sha256').update(s, 'utf8').digest('base64')}'`;
 
+// Accesibilidad del panel (WCAG 1.4.3 contraste y nombre del tooltip), aquí porque el panel sale del bot y no se edita a
+// mano. Cada cambio es texto exacto: si el bot cambia y deja de encontrarse, avisa en vez de fallar en silencio.
+function accesible(h) {
+  const cambios = [
+    ['--tenue:#7f7c77', '--tenue:#96938e'],                                   // texto tenue: 4,4:1 → 6:1 sobre el fondo
+    ['background:var(--morado);color:#fff}', 'background:var(--morado);color:#0c0c0d}'], // avatar sobre naranja: 3,1:1 → 6,3:1
+    // la etiqueta flotante repite lo que el elemento ya anuncia con su aria-label: para el lector de pantalla sobra
+    ["tip.setAttribute('role', 'tooltip');", "tip.setAttribute('role', 'tooltip'); tip.setAttribute('aria-hidden', 'true');"],
+  ];
+  for (const [de, a] of cambios) {
+    if (h.includes(a)) continue;
+    if (!h.includes(de)) { console.warn(`seguridad.mjs (accesibilidad): ya no encuentro «${de}» en el panel`); continue; }
+    h = h.split(de).join(a);
+  }
+  return h;
+}
+
 export function blindarPanel(h) {
   h = h.split('\r\n').join('\n');
+  h = accesible(h);
   // quita lo que pusiera una pasada anterior, para que sea idempotente
   h = h.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/g, '').replace(/<meta name="referrer"[^>]*>\n/g, '')
     .replace(/<meta name="description" content="Panel de recepción[^>]*>\n/g, '').replace(/<p class="pie-legal">[\s\S]*?<\/p>\n(?=<\/body>)/g, '');

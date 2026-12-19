@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../assets/marca/icono-48.png" type="image/png">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JbKQXqKus/bRVz+xGfcv0cbOSyxW1XAUYfIGsa6lORE=' 'sha256-s7HFz2garBJNyUHkXenHLsory4Mpnljh4QFMP5Zmnzw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JbKQXqKus/bRVz+xGfcv0cbOSyxW1XAUYfIGsa6lORE=' 'sha256-07YwIb+i/ocQpzcuJZa6YS4ynuEwqh+3HmT4EPO5lMA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Panel de recepción de OFZ Gym (demostración de ImpactWere): socios, pagos, clases y conversaciones del asistente.">
 <meta name="theme-color" content="#0c0c0d">
@@ -22,7 +22,7 @@
 /* Identidad de OFZ Gym: negro, naranja de acción (el de las columnas del centro), ámbar y la franja diagonal */
 :root{
   --negro:#0b0b0c; --sup:#141416; --sup2:#1d1d20; --sup3:#26262b; --linea:#2c2c31; --linea2:#3a3a41;
-  --tinta:#efede9; --suave:#aaa7a1; --tenue:#7f7c77;
+  --tinta:#efede9; --suave:#aaa7a1; --tenue:#96938e;
   --morado:#ff5a1f; --morado-hi:#ff7a45; --morado-txt:#ffa47e; --morado-suave:#ff5a1f2e;
   --verde:#00e038; --verde-txt:#5cf07f; --verde-suave:#00e0381f;
   --rojo:#ff6b6b; --rojo-suave:#ff6b6b1f; --ambar:#ffc24d; --ambar-suave:#ffc24d1c;
@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .contacto:hover{background:var(--sup2)}
 .contacto.sel{background:var(--sup2);border-left-color:var(--verde)}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--sup3);color:var(--morado-txt);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
-.contacto.sel .avatar{background:var(--morado);color:#fff}
+.contacto.sel .avatar{background:var(--morado);color:#0c0c0d}
 .contacto.wa .avatar{background:#00e03826;color:var(--verde-txt)}
 .contacto .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .contacto .e{font-size:12px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -136,7 +136,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}
 th{text-align:left;font-weight:600;color:var(--suave);font-size:12px;padding:7px 9px;border-bottom:1px solid var(--linea);position:sticky;top:0;background:var(--sup)}
 td{padding:7px 9px;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums;vertical-align:top}
 table.excel th{background:var(--sup3);color:var(--tinta);font-size:12px;border:1px solid var(--linea)}
-table.excel th.hoy{background:var(--morado);color:#fff}
+table.excel th.hoy{background:var(--morado);color:#0c0c0d}
 table.excel td{border:1px solid var(--linea)}
 table.excel td.nom{font-weight:600}
 table.excel td.tipo{color:var(--suave);font-size:12px}
@@ -150,7 +150,7 @@ td.xl.pend .pill{font-size:11px}
 .cuotas td.nom{white-space:nowrap}
 table.horario{table-layout:fixed}
 table.horario th{text-align:center;font-size:13px;padding:8px 4px}
-table.horario thead th{background:var(--morado);color:#fff}
+table.horario thead th{background:var(--morado);color:#0c0c0d}
 table.horario thead th:nth-child(odd){background:#1f6b33}
 table.horario thead th:first-child{background:transparent}
 table.horario th.hh{background:var(--sup2);color:var(--suave);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
@@ -1529,7 +1529,7 @@ setInterval(refrescar, 1200);
   const cont = document.getElementById('cont');
   if (!cont) return;
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+  const tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'tooltip'); tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip);
   let ultima = '';
   const pestanaActual = () => [...document.querySelectorAll('#pestanas .sel, #pestanas [aria-selected="true"]')].map((b) => b.dataset.p || b.dataset.g || b.textContent).join('|');
 
