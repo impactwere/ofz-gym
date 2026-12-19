@@ -65,7 +65,7 @@ p{margin:0}
 .nav a .n{font:700 10.5px/1 var(--texto);letter-spacing:.04em;color:rgb(255 255 255 / .38);transition:color .2s}
 .nav a:hover{color:#fff;background:rgb(255 255 255 / .06)}
 .nav a[aria-current="page"]{color:var(--negro);background:var(--naranja)}
-.nav a[aria-current="page"] .n{color:rgb(0 0 0 / .55)}
+.nav a[aria-current="page"] .n{color:rgb(0 0 0 / .85)}
 .cab-acciones{display:flex;align-items:center;gap:10px;flex:none}
 .panel-atajo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:1.5px solid rgb(255 255 255 / .24);border-radius:999px;color:#fff;font:600 14.5px/1 var(--texto);text-decoration:none;transition:border-color .2s,background .2s,transform .2s var(--sale)}
 .panel-atajo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .35s var(--muelle)}
@@ -383,7 +383,7 @@ html[data-dir="atras"]::view-transition-old(root){animation-name:vt-sale-atras}
 .paginador .fl{font-size:18px;transition:transform .25s var(--sale)}
 .pag-sig{background:var(--naranja);color:var(--negro)}
 .pag-sig:hover{background:var(--naranja2)!important}
-.pag-sig small{color:rgb(0 0 0 / .55)}
+.pag-sig small{color:rgb(0 0 0 / .85)}
 .pag-sig:hover .fl{transform:translateX(4px)}.pag-ant:hover .fl{transform:translateX(-4px)}
 .pag-n{white-space:nowrap;padding:0 10px;font:600 13px/1 var(--texto);color:rgb(255 255 255 / .5);font-variant-numeric:tabular-nums}
 .pag-n b{color:#fff;font-size:15px}
