@@ -460,3 +460,9 @@ html[data-dir="atras"]::view-transition-old(root){animation-name:vt-sale-atras}
 /* Menos movimiento a la vez (context/06_Diseño_y_contenido/ANTI-RUIDO.md): en la portada solo flota la mancuerna
    (con su sombra) y late el punto de «abierto». Quietos: chapas, marca de agua, foto de fondo, aro y halo. */
 .c1,.c2,.c3,.marca-agua,.fondo-foto img,.aro,.escena::before{animation:none}
+
+/* Aviso de demostración siempre a la vista: banda fija encima de la cabecera; --cab incluye su altura */
+.aviso-demo{position:fixed;inset:0 0 auto;z-index:51;height:var(--aviso);margin:0;display:flex;align-items:center;justify-content:center;padding:0 12px;background:#ff5a1f;color:#0c0c0d;font:600 12px/1.2 Barlow,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root{--aviso:26px;--cab:calc(76px + var(--aviso))}
+.cab{top:var(--aviso);height:calc(var(--cab) - var(--aviso))}
+@media (max-width:1060px){:root{--cab:calc(66px + var(--aviso))}}
