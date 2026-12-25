@@ -3,6 +3,8 @@
    (salen de la misma ficha que usa el bot: js/datos-gym.js). El chat está en js/chat.js. */
 (() => {
   const $ = (id) => document.getElementById(id);
+  // la hora de aquí, aunque el móvil del visitante esté en otro huso (Canarias, de viaje…)
+  const enMadrid = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid', hourCycle: 'h23' }));
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const G = window.GYM || {};
   const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,7 +77,7 @@
   window.OFZ = { cerrarMenu: () => menu.classList.contains('visible') && ponMenu(false) };
 
   // ---------------------------------------------------------------- abierto ahora
-  const ahora = new Date(); const dia = ahora.getDay(); const min = ahora.getHours() * 60 + ahora.getMinutes();
+  const ahora = enMadrid(); const dia = ahora.getDay(); const min = ahora.getHours() * 60 + ahora.getMinutes();
   const finde = dia === 0 || dia === 6;
   const [ab, ci] = finde ? [9 * 60, 14 * 60] : [8 * 60, 22 * 60 + 30];
   const abierto = $('abierto');
