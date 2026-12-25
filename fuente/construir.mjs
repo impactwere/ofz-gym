@@ -91,6 +91,7 @@ cambia('</main>\n\n<script>', '</main>\n\n<script src="../js/bot.js"></script>\n
 fs.mkdirSync(path.join(RAIZ, 'panel'), { recursive: true });
 // CSP con huellas, referer, descripción y pie legal (fuente/seguridad.mjs)
 h = blindarPanel(h);
+h = h.replace(/(<meta http-equiv="Content-Security-Policy"[^>]*>)/, '$1\n<script src="../js/marco.js"></script>'); // marcos ajenos, https y guardado bloqueado
 fs.writeFileSync(path.join(RAIZ, 'panel', 'index.html'), `<!-- generado por fuente/construir.mjs a partir de Bot/public/index.html: no editar aquí -->\n${h}`);
 
 fs.mkdirSync(path.join(RAIZ, 'assets', 'fuentes'), { recursive: true });

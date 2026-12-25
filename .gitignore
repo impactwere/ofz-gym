@@ -1,3 +1,5 @@
 node_modules/
 .taste-skill/
 shots/
+.env*
+!.env.example
