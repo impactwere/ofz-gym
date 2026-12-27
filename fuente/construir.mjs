@@ -79,6 +79,8 @@ h = h.replaceAll('.btn.p{background:var(--morado);border-color:var(--morado);col
 cambia('.c-pilates{color:#d1a3ff}.c-funcional{color:#ffa463}.c-tonofit{color:#4fe0c2}.c-balance{color:#7fb2ff}.c-stretch{color:#f5d76e}.c-suspension{color:#ff8fc4}.c-hiit{color:#ff7a7a}',
   '.c-smallgroup{color:#ff7a45}.c-pilates{color:#6fc2b0}.c-step{color:#ffb020}.c-combo{color:#ff7a9c}.c-gap{color:#94a1ff}.c-fitness{color:#6cc0ee}.c-abdomen{color:#c3c7cf}', 'los colores de las clases');
 // cabecera: el logo de OFZ es ancho; la franja va detrás del nombre y los textos caben en una línea
+// en el teléfono y la tableta: campos de 16 px (el iPhone amplía la página al tocar uno más pequeño), botones que se aciertan y una cabecera que cabe
+cambia('</head>', '<style>@media (max-width:1100px),(pointer:coarse){#soy,#texto{font-size:16px!important}.ver{min-height:32px}}@media (min-width:701px) and (max-width:1000px){.barra .chip,.barra .sub{display:none}}</style>\n</head>', 'el final de la cabecera');
 cambia('.marca-txt{margin-left:40px;', '.marca-txt{margin-left:46px;', 'el hueco del nombre');
 h = h.replace('.franja{position:absolute;left:86px;', '.franja{position:absolute;left:206px;');
 cambia('<span class="sub">Asistente de WhatsApp y panel de recepción</span>', '<span class="sub">Panel de recepción</span>', 'el subtítulo');

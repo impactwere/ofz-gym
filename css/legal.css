@@ -14,6 +14,7 @@ h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-we
 h1{font-size:clamp(38px,6vw,60px);margin:0 0 12px}
 h2{font-size:28px;margin:40px 0 8px;color:#fff}
 .pie{color:var(--suave);font-size:15px}
+.pie a{display:inline-block;padding:4px 0}
 table{width:100%;border-collapse:collapse;background:var(--papel);font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #ffffff1a;vertical-align:top}
 th{background:#202026}
