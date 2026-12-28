@@ -1,6 +1,6 @@
 # OFZ Gym · web y panel (propuesta de ImpactWere)
 
-Web: https://impactwere.github.io/ofz-gym/ · Panel: https://impactwere.github.io/ofz-gym/panel/
+Web: https://impactwere.com/ofz-gym/ · Panel: https://impactwere.com/ofz-gym/panel/
 
 Web del gimnasio OFZ Gym (Olympic Fitness Zone, calle San Roque, Guadalajara) con el asistente de WhatsApp
 funcionando dentro de la página. No hay servidor: el bot es el mismo código que el bot real
